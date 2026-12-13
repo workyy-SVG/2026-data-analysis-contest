@@ -1,0 +1,7 @@
+{
+  "F95": 17178.668423827352,
+  "candidate": 45976.416655046865,
+  "upper": 46525.59113739719,
+  "gap": 0.01180370778586195,
+  "solver": "Optimization terminated successfully. (HiGHS Status 7: Optimal)"
+}

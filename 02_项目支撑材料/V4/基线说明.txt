@@ -1,0 +1,27 @@
+邮购零售 A 题 · 复现及字段说明
+
+一、重跑
+把赛题原始附件 1 至 7 放在同一目录，保留原名。本程序不改变原件。解压后，在程序目录依次运行
+  python -m pip install -r requirements.txt
+  python run_all.py "../2026年A题"
+  python supplement.py "../2026年A题"
+  python diagnostics.py
+  python -m pip install matplotlib
+  python charts.py
+主程序重建并自动校验附件 5—7。路径可换为赛题附件绝对目录。数值环境 Python 3.12.14，随机种子 20261211、20261212，随机树按起点递增。绘图使用 Matplotlib 3.11.2。charts 目录含 13 幅图（图 10 分 a、b），各含 PNG、SVG、PDF。
+diagnostics.py 输出 spread.csv（表 15a）、shift.csv（图 10b 的对数变化）、floor95.csv（8—12 月调拨示例）、risk95.csv（两方案的平均与最差六条路径均值）、joint.csv（51 个起点逐组命中）。月度保底仅针对同期平均需求。附件 7 采用原稳健网格解。
+
+二、保留反馈的四个层次
+audit/feedback_raw.csv 保存原始 1040 行及质量标记。source_line 从含表头的 CSV 第 2 行开始。first_line 指向完全相同记录第一次出现的位置，duplicate=1 是留存的重复行。
+audit/feedback_events.csv 为 1020 个独立事件，原始编号、日期、渠道、评论和品类均保留。first_date 与 last_date 是两个合法解释的最早和最晚日期。available_month 为较晚者所在月，是保守计入时间，并非核实后的发生月份。ambiguous、unknown、blank、staff、shop 分别标记日期歧义、缺品类、缺正文、客服回复、门店。group 先分空白，再分客服，余者分为门店和邮购客户。strict=1 的 404 条仅供严格对照，clean.csv 是这个子集的索引。
+audit/feedback_month.csv 按档案可用月和组别统计，每条独立事件只计一次。各行横向合计为当月所有渠道记录。无记录计 0，缺失文本不虚构评价。
+audit/model_panel.csv 是 115 个月 × 3 品类的建模表。每行代表起点月末已归档信息。sales 是当期已知的销售，预测目标须在品类内向后取第 h 月销售。五项经营量按月共享，不得跨品类加总或代入未来实际值。record_count 是当月严格邮购条数。activity 为最近三个月内已结束活动的覆盖率。market 为上季度主题，-1 表示缺少往季材料，0 至 3 依次为礼赠需求、经营团队、消费者倾向和换季商品，入模转成指示列。market_delayed 额外滞后一季。
+除上述字段和标识外，反馈信号为近三个月计数的自然对数 log(1+N)。feedback 严格邮购，feedback_shop 严格门店，both 合并两者，reply 在严格邮购上保留客服，feedback_delayed 严格口径后移一月，delay_topic 为严格子集履约主题。dedup_cat 为已知品类的全部事件，dedup_all 为全店事件，layer_mail/shop/staff/blank 是各品类内互斥分组，layer_unknown 为全店未归类事件。全店信号跨品类共用，不重复加总。features.csv 另含仅作核查的 active_ids、日期优先级与重复行对照，不应直接拿来建模。counts.csv 的 cells 是有事件的品类月数，全店信号按共用的 3 列计覆盖。
+audit/ablation.csv 与 source_category.csv 分别为同基线的总体及分品类误差差值和配对区间。layers 表示五列同时入模。raw_all、feedback_mdy、feedback_dmy 仅检验若重复计数或采用特定历法时的变化。forecast/correction_scores.csv 对部署预测做已兑现残差修正的独立口径复核。
+
+三、模型与决策
+response/ 给出分解、HAC 区间、品类诊断与删年、删异常月重估。forecast/model.csv 为 93 种方案，model_h.csv 与 model_category_h.csv 分列步长和品类。all_oof.csv 保存 71,145 行逐次误差。media 是三投入广告修正主模型，equal 和 nested 是双趋势、三分支组合对照。grid_trace.csv 列出三分支使用的 162 个参数规格及入选情况，不另计为 162 种模型。sqrt、log_local、power_blend 为事后探索。future_candidates.csv 为 93 种预测方案的最终数值。ad_path.csv 拆分主模型广告预测与销售修正。strength.csv 是另做的事后幅度敏感性分析，不用于选择提交值。cal_ 系列在五投入岭回归基础上使用已完成窗口估计修正幅度。
+screen.csv 给出剔除三种探索方案后的前 32 起点排名。final15.csv 是留出四个起点后的复核，late.csv 包括中间四个起点，只作补充。早期设计也参考过本数据，不将复核解释成全新盲测。ranking.csv 用于在线组合的内部选择，只有可用的历史完整窗口参与。interval_oof.csv 保存区间命中与评分。附件5、6、7 为推荐提交结果。
+simultaneous.csv 为论文采用的全模型两两比较校正。按指标和时间段分组，block=5、period=all、metric=MASE 为正文主检验。delta 等于对照误差减主模型，lo>0 表示主模型在这一指标上的误差显著较低。采用 10,000 次循环块重抽，最大标准化绝对偏差覆盖全部 4,278 对。inference.csv 为固定单一参照的辅助比较，paired_comparisons.csv 为旧口径的未校正比较，后者差值为主模型减对照，不与正文混用。
+运行 python compare.py 可从重算后的结果生成离线模型交互对照.html 和 forecast/方案排名.csv。交互页切换指标和时间范围时，主模型保持不变。图形由 charts.py 重建，计算脚本可单独执行，不依赖浏览器或绘图库。
+allocation/reference.csv、nominal.csv、附件7 分列旧配置、同期名义最优和推荐的稳健配置。risk.csv 是在两种见效时间假设下的模拟风险。frontier.csv 枚举 7776 个执行比例组合，floor 为两种规格中较低的最差六条路径平均增量。single.csv 给出单项排序和名义最优单价上界，空上界代表任意非负单价。totals.csv 为相同需求基准下的逐月比较。sensitivity.csv 为删年压力测试。所有销售额和投入沿用题面单位，配置模拟不代表因果效应。
