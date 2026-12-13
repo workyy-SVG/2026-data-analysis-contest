@@ -1,0 +1,15 @@
+编号,工作,证据,复核重点
+1.1,清洗,audit/audit.json,逐规则数量和时间
+1.2,特征,audit/features.csv,歧义按最晚可用时间
+1.3,增量,audit/ablation.csv,同起点成对比较
+2.1,分解,response/components.csv,异常对齐 events.csv
+2.2,弹性,response/response.csv,同期和滞后并非因果
+2.3,关联,response/summary.json,对照 joint_var 与 own_ar
+3.1,外生变量,forecast/ad_path.csv,仅使用已观测历史
+3.2,滚动验证,validation.csv,选择时隔离未来五个月
+3.3,点和区间,calibration_v3.csv,模板与覆盖
+3.4,不确定性,spread.csv,经营情景与模型分歧
+4.1,配置,allocation/totals.csv,实际预算与增量
+4.2,成本,allocation/single.csv,参数阈值及离散边际
+4.3,风险,policies.csv,尾部与月度保底
+4.4,单项,allocation/risk.csv,同期与滞后排序
