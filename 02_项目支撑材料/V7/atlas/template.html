@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>V7 | 零售经营实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#f1f6fe;color:#122c50;font:15px/1.6 system-ui,"Noto Sans CJK JP",sans-serif;margin:0 auto;padding:2% 4%;max-width:1480px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header{font-size:14px;letter-spacing:2px;font-weight:700;color:#285def}header span{background:#153370;color:white;padding:6px 12px;border-radius:8px;margin-right:12px}h1{font-size:clamp(26px,3vw,42px);letter-spacing:-1px;line-height:1.25;margin:30px 0 12px}h2{margin:0;font-size:20px}p{color:#506989}nav{justify-content:start;margin:24px 0 18px}button,select,a{background:white;color:#214678;padding:10px 16px;border-radius:10px;border:1px solid #d7e3f5;cursor:pointer;font:inherit;text-decoration:none;letter-spacing:0}button.active,button:hover{background:#235bf5;color:white;border-color:#235bf5}main{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}section,aside{background:white;border-radius:20px;padding:22px;box-shadow:0 12px 42px #183e7608;min-width:0}aside{background:linear-gradient(155deg,#112d61,#183c78);color:white}aside p{color:#c3d5ff}aside select{padding:6px 9px}#plot{height:485px}b{color:#68efcc;font-size:22px}input{accent-color:#50e5cc;width:100%;margin:3px 0 8px}small{color:#637c9d}#warn{color:#ffcf85}#sliders label{display:flex;justify-content:space-between}#notes{margin-bottom:0}#gallery{width:100%;border-radius:12px}footer{margin:24px 0 36px;color:#486689}#download{display:inline-block} [hidden]{display:none!important}@media(max-width:840px){main{grid-template-columns:1fr}#plot{height:390px}section{padding:12px}button{font-size:13px;padding:9px}header a{font-size:12px}#model{max-width:160px}}
+</style>
+<header><div><span>V7</span>零售经营实验室</div><a href="V7-Atlas.pdf" download id="download">下载全套图集 ↗</a></header>
+<h1>销售预测与资源决策</h1><small>1989.01 — 1998.07　历史经营记录　 /　 1998.08 — 12　预测窗口</small>
+<nav id="tabs"></nav>
+<main><section><div class="row"><h2 id="title"></h2><select id="model" aria-label="选择模型"></select><select id="sheet" aria-label="选择图表"></select></div><div id="plot"></div><img hidden id="gallery" alt="V7 图集"><p id="notes"></p></section>
+<aside><div id="readout"></div><div id="lab"><div class="row"><h2>方案试算</h2><select id="preset" aria-label="经营方案"><option>保守</option><option selected>平衡</option><option>进取</option><option>纯期望</option></select></div>
+<p>调整单月资源，其余月份保持原配置。</p>
+<div class="row">月份<select id="month" aria-label="资源月份"></select><button id="reset">重置</button></div><div id="sliders"></div>
+<div class="row">9 月压力<select id="stress" aria-label="九月冲击"><option value="path">V7 冲击路径</option><option value="1">不调整</option><option value=".8">总额下降 20%</option><option value=".5">总额下降 50%</option><option value=".2">总额下降 80%</option></select></div><div id="score"></div><div id="warn"></div></div></aside></main>
+<footer>V7　·　所有模拟均在本地计算。试算只改变当前视图，不会改写正式附件。三维图可拖动旋转、滚轮缩放，双击还原。</footer>
+<script>LIBRARY_JS</script>
+<script>
+const D=ATLAS_JSON,$=s=>document.getElementById(s),sum=a=>a.reduce((x,y)=>x+y,0),avg=a=>sum(a)/a.length,fmt=x=>x.toLocaleString('zh-CN',{maximumFractionDigits:1}),idx=[0,1,2,3,4],colors=['#245df5','#00ab90','#8853e9','#ef5867'],labels=['邮寄','页数','电话','印刷','服务'],keys=['flow','forest','terrain','rain','shap','calendar','fan','coverage','frontier','response','parallel','waterfall'];
+let tab=0,custom=null;
+const titles=['三维决策空间','模型误差地形','营销响应曲面','资源与冲击模拟','十二图集'];
+titles.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>{tab=i;render()};$('tabs').append(b)});
+for(let k of Object.keys(D.series))$('model').add(new Option(k,k));$('model').value='V7';
+idx.forEach(i=>$('month').add(new Option((8+i)+' 月',i)));$('month').value=1;
+D.pages.forEach((s,i)=>$('sheet').add(new Option((i+1)+'  '+s,i)));
+const getPlan=()=>custom||D.plans[$('preset').selectedIndex];
+function simulate(z){
+ let gains=[],monthly=idx.map(()=>0),floor=1;
+ for(let lag of [0,1])for(let drop=0;drop<6;drop++){
+ let change=idx.map(h=>[0,1,2].map(c=>h<lag?0:sum(idx.map(j=>j===drop?0:(z[h-lag][j]/D.ref[h-lag][j])**D.beta[lag][j][c]-1))));
+ idx.forEach(h=>floor=Math.min(floor,1+sum(change[h].map((v,c)=>v*D.base[h][c]))/sum(D.base[h])));
+ for(let path of D.paths){let gain=0;for(let h of idx){let v=sum(path[h].map((x,c)=>x*change[h][c]));gain+=v;monthly[h]+=(v+sum(path[h]))/624}gains.push(gain)}
+ }
+ gains.sort((a,b)=>a-b);return [avg(gains),(sum(gains.slice(0,31))+.2*gains[31])/31.2,monthly,floor];
+}
+function controls(){
+ $('sliders').innerHTML='';
+ let h=+$('month').value;
+ idx.forEach(j=>{
+ let line=document.createElement('label'),r=document.createElement('input');r.type='range';r.min=Math.ceil(D.lo[j]+.01*(D.hi[j]-D.lo[j]));r.max=Math.floor(D.hi[j]-.01*(D.hi[j]-D.lo[j]));r.step=j===3?.01:1;r.value=getPlan()[h][j];r.setAttribute('aria-label',labels[j]);line.textContent=labels[j]+'　'+getPlan()[h][j];
+ r.oninput=()=>{custom=structuredClone(getPlan());custom[h][j]=+r.value;line.textContent=labels[j]+'　'+r.value;trial()};$('sliders').append(line,r)
+ });
+}
+const layout={margin:{l:8,r:8,b:8,t:12},font:{color:'#19385a'},showlegend:false,scene:{aspectmode:'manual',aspectratio:{x:1.45,y:1,z:.85},camera:{eye:{x:1.48,y:1.55,z:1.12}}}};
+function chart(traces,axes){
+ let opts=structuredClone(layout);
+ if(axes)axes.forEach((t,i)=>opts.scene['xyz'[i]+'axis']={title:{text:t},gridcolor:'#d3e1f1',backgroundcolor:'#f4f8ff',showbackground:true});
+ else Object.assign(opts,{margin:{l:62,b:55,t:40,r:16},showlegend:true,legend:{orientation:'h',y:1.14},yaxis:{title:{text:'销售额（万）'},rangemode:'tozero'},xaxis:{title:{text:'1998 年（月）'},dtick:1}});
+ return Plotly.react('plot',traces,opts,{responsive:true,displaylogo:false,scrollZoom:!!axes})
+}
+function trial(){
+ const z=getPlan(),[m,t,monthly,f]=simulate(z),bad=labels.filter((_,j)=>sum(z.map(a=>a[j]))>D.limits[j]+1e-6);
+ if(z.some(a=>a[2]>D.cap*a[4]))bad.push('电话容量');
+ if(f<.96-1e-7)bad.push('96% 保护线');
+ $('warn').textContent=bad.length?'约束未通过 · '+bad.join(' / '):'预算、容量与 96% 保护检查通过';
+ $('score').innerHTML='平均增量　<b>'+fmt(m)+'</b><br>尾部增量　<b>'+fmt(t)+'</b><br>最低月比　<b>'+(f*100).toFixed(2)+'%</b>';
+ const stress=monthly.slice();stress[1]=monthly[1]*($('stress').value==='path'?sum(D.paths.at(-1)[1])/sum(D.base[1]):+$('stress').value);
+ const ys=[idx.map(h=>avg(D.paths.map(p=>sum(p[h])))),monthly,stress];
+ chart(ys.map((v,i)=>({type:'scatter',mode:'lines+markers',name:['参考配置','当前试算','9 月冲击'][i],x:[8,9,10,11,12],y:v.map(x=>x/1e4),line:{width:3,color:[colors[0],colors[1],colors[3]][i],dash:i===2?'dot':'solid'}})));
+}
+function render(){
+ [...$('tabs').children].forEach((b,i)=>b.classList.toggle('active',i===tab));
+ $('model').hidden=tab!==1;$('sheet').hidden=tab!==4;$('plot').hidden=tab===4;$('gallery').hidden=tab!==4;$('lab').hidden=tab!==3;$('title').textContent=titles[tab];
+ const surface={type:'surface',colorscale:[[0,'#b9f4f5'],[.23,'#0ab8ae'],[.5,'#245df5'],[.76,'#8853e9'],[1,'#ef5867']],showscale:false};
+ let text='',note='';
+ if(tab===0){
+ const cloud=(points,color,size)=>({type:'scatter3d',mode:'markers',x:points.map(v=>v[0]),y:points.map(v=>v[1]),z:points.map(v=>v[2]),marker:{color,size,opacity:size===3?.32:1},hovertemplate:'平均 %{x:.1f}<br>尾部 %{y:.1f}<br>调整 %{z:.2f}%<extra></extra>'});
+ let top=D.scores.filter((v,i)=>D.front[i]);
+ chart([cloud(D.scores,colors[0],3),cloud(top,colors[2],5),{...cloud(D.metrics,'#ef5867',7),mode:'markers+text',text:['保守','平衡','进取','纯期望'],textposition:['bottom left','top right','top center','top left']}],['平均增量','尾部增量','调整幅度 %']);
+ text='<h2>候选集内的取舍</h2><p>四套配置按资源重组，保留预算和容量可行的组合。</p><b>'+D.scores.length+' 套候选</b><p>紫色为非支配解，红色标示原有方案。提高两项增量，同时尽量降低调整幅度。</p><b>'+top.length+' 套非支配解</b><p>点击候选点查看各月配置。</p><div id="picked"></div>';
+ note='调整幅度为 25 个资源月相对参考值的平均绝对偏离。这里仅比较列出的组合，未计入货币成本。';
+ }else if(tab===1){
+ const v=D.series[$('model').value];
+ chart([{...surface,x:v.map((_,i)=>60+i),y:[1,2,3,4,5],z:idx.map(h=>v.map(a=>a[h])),hovertemplate:'训练 %{x} 月 · 步长 %{y}<br>误差 %{z:.2f}%<extra></extra>'}],['训练月数','步长','sMAPE %']);
+ text='<h2>滚动回测</h2><p>平均 sMAPE</p><b>'+avg(v.flat()).toFixed(4)+'%</b><p>最大单格误差</p><b>'+Math.max(...v.flat()).toFixed(2)+'%</b><p>每格取三个品类的平均。相邻窗口共享目标月份。</p>';
+ note='使用右上角菜单切换模型。每个模型使用同一组 51 个起点和 5 个预测步长。';
+ }else if(tab===2){
+ const r=Array.from({length:31},(_,i)=>i-15);
+ chart([{...surface,x:r,y:r,z:D.surface,hovertemplate:'邮寄 %{x}% · 印刷 %{y}%<br>增量 %{z:.0f}<extra></extra>'}],['邮寄 %','印刷 %','销售增量']);
+ text='<h2>1998 年 8 月</h2><p>基于当期响应系数，改变邮寄与印刷两项投入，固定其余资源。</p><b>±15% 范围</b><p>该曲面是关联模型的局部推演，未施加累计预算，也不能证明营销因果效应。</p>';note='两轴的零点对应当月参考配置。';
+ }else if(tab===3){controls();trial();note='按 V7 的 624 个情景试算。虚线按所选压力比例缩放 9 月总额，默认使用 V7 压力路径与基准总额之比，不参与右侧指标。尾部取最差 5% 均值。滑块为连续试算，不保证落在离散优化档位内。'}
+ else {let i=+$('sheet').value;$('gallery').src=keys[i]+'.png';text='<h2>'+D.pages[i]+'</h2><p>可从上方选择其他页面。</p><a href="'+keys[i]+'.svg">矢量图 ↗</a> <a href="'+keys[i]+'.png">4K ↗</a>';note='图片文件与本页面放在同一文件夹内。'}
+ $('readout').innerHTML=text;$('notes').textContent=note;
+}
+$('stress').onchange=trial;$('model').onchange=$('sheet').onchange=render;$('month').onchange=controls;$('preset').onchange=$('reset').onclick=()=>{custom=null;$('stress').value='path';render()};render();
+$('plot').on('plotly_click',e=>{if(tab!==0)return;const pt=e.points[0],z=pt.curveNumber===2?D.plans[pt.pointNumber]:D.pool[D.scores.findIndex(v=>v[0]===pt.x&&v[1]===pt.y)];if(z)$('picked').innerHTML='<small style="color:white">邮寄 / 页数 / 电话 / 印刷 / 服务</small>'+z.map((r,i)=>'<br>'+(8+i)+'月　'+r.join(' · ')).join('')});
+</script></html>

@@ -1,0 +1,16 @@
+model,records,cells
+feedback,404,235
+feedback_mdy,417,241
+feedback_dmy,417,240
+feedback_shop,412,244
+both,816,319
+reply,442,247
+dedup_cat,969,330
+dedup_all,1020,345
+raw_all,1040,345
+delay_topic,81,74
+layer_mail,417,239
+layer_shop,423,248
+layer_staff,77,71
+layer_blank,52,49
+layer_unknown,51,126
