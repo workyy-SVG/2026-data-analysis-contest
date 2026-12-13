@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>V7 · 销售与经营模拟</title>
+<style>
+body{max-width:1140px;margin:auto;padding:3vw;background:#f3f7fd;color:#173256;font:16px/1.65 system-ui}
+header{font-weight:700;color:#2465eb;letter-spacing:2px}h1{margin:6px 0}
+section{padding:22px;background:white;border-radius:18px;overflow:auto}
+button{cursor:pointer;font:inherit;color:#174582;border:0;padding:7px 16px;border-radius:10px;margin:3px;background:#edf3fe}
+button[aria-pressed=true]{background:#195adc;color:white}#metrics{display:flex;flex-wrap:wrap;gap:24px;margin:22px 0}
+strong{display:block;font-size:23px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:10px;text-align:right;border-bottom:1px solid #e0eafa}tr:hover{background:#f0f8ff}
+aside{margin:18px 0;color:#944120;background:#fff3ea;padding:12px;border-radius:10px}
+img{width:100%;display:block}small{color:#47617a}
+</style>
+<header>V7　/　经营决策实验室</header><h1>1998 年 8—12 月资源配置</h1>
+<p>切换方案查看历史模拟结果。增量相对去年同期配置，未扣除成本。下方图集为固定对照。路径投影在已看过的历史中命中 28/28，独立覆盖率尚未知。</p>
+<section><nav id="tabs"></nav><div id="metrics"></div>
+<label><input type="checkbox" id="diff"> 仅显示相对 V5 的变化量</label>
+<table><thead><tr><th>月份</th><th>mail</th><th>page</th><th>phone</th><th>print</th><th>service</th></tr></thead><tbody id="rows"></tbody></table>
+<aside id="warning"></aside><small>最优性差距只适用于当前离散模型。营销系数来自观察数据。平衡方案对应附件 7。</small></section>
+<img alt="审计" src="data:image/png;base64,IMG_sources"><img alt="结构" src="data:image/png;base64,IMG_structure"><img alt="预测验证" src="data:image/png;base64,IMG_validation"><img alt="风险" src="data:image/png;base64,IMG_risk"><img alt="资源决策" src="data:image/png;base64,IMG_policies">
+<img alt="成本" src="data:image/png;base64,IMG_economics"><script>
+const plans=DATA_HERE, el=id=>document.getElementById(id), pct=(v,n=2)=>(v*100).toFixed(n)+'%'
+let current='平衡'
+function show(k){
+ current=k
+ const p=plans[k]
+ el('tabs').innerHTML=Object.keys(plans).map(t=>'<button aria-pressed="'+(k===t)+'" data-key="'+t+'">'+t+'</button>').join('')
+ el('metrics').innerHTML=[['平均增量',p.mean.toFixed(1)],['最差 5% 平均增量',p.tail.toFixed(1)],['最低月均销售比',pct(p.floor)],['最优性差距',p.gap===null?'未求解':pct(p.gap,4)]].map(([t,v])=>'<div>'+t+'<strong>'+v+'</strong></div>').join('')
+ el('rows').innerHTML=p.rows.map((row,i)=>'<tr><td>'+(i+8)+' 月</td>'+row.slice(1).map((v,j)=>'<td>'+(v-(el('diff').checked?plans.V5.rows[i][j+1]:0)).toFixed(j===3?2:0)+'</td>').join('')+'</tr>').join('')
+ el('warning').textContent='如果营销响应方向全部反转，最低月均销售比为 '+pct(p.reverse)+'。这是当期及滞后情景中的较低值，不保证实际销售。'
+}
+el('tabs').onclick=e=>{if(e.target.dataset.key)show(e.target.dataset.key)}
+el('diff').onchange=()=>show(current)
+show(current)
+</script></html>
