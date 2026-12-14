@@ -1,6 +1,14 @@
 # 2026 年全国大学生数据分析实践赛 · A 题
 
-## V7 · A 题当前技术版本
+## V9 · A 题当前技术版本
+
+[独立复现与验收说明](02_项目支撑材料/V9/README.md) · [20 页图集](02_项目支撑材料/V9/results/atlas/V9-Atlas.pdf) · [离线看板](02_项目支撑材料/V9/results/atlas/index.html) · [四方案比较](02_项目支撑材料/V9/results/tradeoff.csv)
+
+[附件 5](02_项目支撑材料/V9/results/附件5_预测结果.csv) · [附件 6](02_项目支撑材料/V9/results/附件6_区间结果.csv) · [附件 7](02_项目支撑材料/V9/results/附件7_配置方案.csv)
+
+在 V9 内安装 requirements.txt 并运行 `python run.py`。预测和区间沿用 [V8](02_项目支撑材料/V8/README.md)，附件 7 按第四问第 1 小问最大化模拟期望销售。稳健备选和历史版本不作为正式附件。原有 V2 论文未同步。
+
+## V7 · 历史技术版本
 
 [完整压缩包](02_项目支撑材料/V7.zip) · [复现说明](02_项目支撑材料/V7/README.md) · [六页图集](02_项目支撑材料/V7/results/V7.pdf) · [离线看板](02_项目支撑材料/V7/results/index.html)
 

@@ -1,0 +1,11 @@
+objective,resource,lower,upper,status
+expected,mail,0,1.0428898729837668,exact
+expected,page,0,45.12462741192894,exact
+expected,phone,0,313.6599562016536,exact
+expected,print,0,0.7730978926297266,exact
+expected,service,0,141.84422872944174,exact
+balanced,mail,0,1.466026425797803,finite grid
+balanced,page,0,7.618207779105433,finite grid
+balanced,phone,0,306.9729476427492,finite grid
+balanced,print,0,0.8648079889337678,finite grid
+balanced,service,0,173.55528734359814,finite grid
