@@ -1,0 +1,6 @@
+objective,resource,lower,upper,status
+expected,mail,0,1.0451897885232317,exact
+expected,page,0,45.077641317870835,exact
+expected,phone,0,314.15865934109024,exact
+expected,print,0,0.7737877195615037,exact
+expected,service,0,141.81785054608486,exact

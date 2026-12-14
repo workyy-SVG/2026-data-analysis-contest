@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "附件1_月度销售与经营数据.xlsx": "982453d565db83d0ce8aa7cb8311b6174ff6005a1abf5481f8c391fe691c9649",
+    "附件2_客户反馈记录.csv": "7856de933e2d3b503ddac7b2e1067bc4b2587e69daf35492975063730443242e",
+    "附件3_营销活动台账.json": "3c52e9162b467cef1614585e02adb11ca12e746a9893b6a68913a83ef5b49d91",
+    "附件4_市场观察材料.txt": "ee06c0b8100121d370cc1416991c9a7e786f12ceca70925a7996c65bd6c7a17f",
+    "附件5_预测结果提交模板.csv": "6f681539b0f1fdc7a8432bfb27597ae69782a1a2f27592c51127a46c6b71a188",
+    "附件6_区间结果提交模板.csv": "2408980a28924dea7bd44aec7a8772c8e752c85091ed5f646113df70ff4dcf08",
+    "附件7_配置方案提交模板.csv": "53391bb6c6c7eb037bb0f990cd6eba0fdffa6cb96706c305c6c425fef2687fca"
+  },
+  "outputs": {
+    "附件5_预测结果.csv": "8d83efad409f4d4a572307a8906993fa79eeff00714be7261d7b31be656331cc",
+    "附件6_区间结果.csv": "b462a47f51f92d9dd2034d5f5da70420ab2d9d436233d110a402aaffef6725b4",
+    "附件7_配置方案.csv": "d595760e9e364fdc6e346a6a0a333afcb1a04bb81072eaaa42fc418b6ff4501b"
+  },
+  "sMAPE": 13.529053020828743
+}

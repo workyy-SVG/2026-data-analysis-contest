@@ -1,0 +1,570 @@
+{
+  "dataset_note": "竞赛提供的历史经营情境活动资料，记录范围截至1998年7月。",
+  "events": [
+    {
+      "activity_id": "M0001",
+      "start_date": "1989-02-07",
+      "end_date": "1989-02-14",
+      "product_categories": [
+        "women",
+        "jewel",
+        "men"
+      ],
+      "campaign_type": "目录推广",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0002",
+      "start_date": "1989-05-02",
+      "end_date": "1989-05-26",
+      "product_categories": [
+        "jewel",
+        "women"
+      ],
+      "campaign_type": "换季推广",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0003",
+      "start_date": "1989-08-12",
+      "end_date": "1989-08-30",
+      "product_categories": [
+        "women"
+      ],
+      "campaign_type": "换季推广",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0004",
+      "start_date": "1989-11-03",
+      "end_date": "1989-11-10",
+      "product_categories": [
+        "jewel",
+        "women"
+      ],
+      "campaign_type": "目录推广",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0005",
+      "start_date": "1989-12-06",
+      "end_date": "1989-12-30",
+      "product_categories": [
+        "women",
+        "jewel"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0006",
+      "start_date": "1990-02-07",
+      "end_date": "1990-03-03",
+      "product_categories": [
+        "women"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0007",
+      "start_date": "1990-05-03",
+      "end_date": "1990-05-27",
+      "product_categories": [
+        "women",
+        "men"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0008",
+      "start_date": "1990-08-05",
+      "end_date": "1990-08-29",
+      "product_categories": [
+        "men",
+        "jewel"
+      ],
+      "campaign_type": "目录推广",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0009",
+      "start_date": "1990-11-04",
+      "end_date": "1990-11-28",
+      "product_categories": [
+        "men"
+      ],
+      "campaign_type": "会员活动",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0010",
+      "start_date": "1990-12-02",
+      "end_date": "1990-12-20",
+      "product_categories": [
+        "women"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0011",
+      "start_date": "1991-02-07",
+      "end_date": "1991-02-19",
+      "product_categories": [
+        "men",
+        "women",
+        "jewel"
+      ],
+      "campaign_type": "目录推广",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0012",
+      "start_date": "1991-05-01",
+      "end_date": "1991-05-25",
+      "product_categories": [
+        "jewel",
+        "men",
+        "women"
+      ],
+      "campaign_type": "目录推广",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0013",
+      "start_date": "1991-08-05",
+      "end_date": "1991-08-17",
+      "product_categories": [
+        "men",
+        "jewel"
+      ],
+      "campaign_type": "会员活动",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0014",
+      "start_date": "1991-11-06",
+      "end_date": "1991-11-18",
+      "product_categories": [
+        "jewel",
+        "men"
+      ],
+      "campaign_type": "会员活动",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0015",
+      "start_date": "1991-12-08",
+      "end_date": "1991-12-20",
+      "product_categories": [
+        "women",
+        "men"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0016",
+      "start_date": "1992-02-03",
+      "end_date": "1992-02-21",
+      "product_categories": [
+        "jewel"
+      ],
+      "campaign_type": "换季推广",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0017",
+      "start_date": "1992-05-06",
+      "end_date": "1992-05-24",
+      "product_categories": [
+        "women"
+      ],
+      "campaign_type": "换季推广",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0018",
+      "start_date": "1992-08-06",
+      "end_date": "1992-08-13",
+      "product_categories": [
+        "women",
+        "jewel",
+        "men"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "重点展示搭配方案，促销力度未记录。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0019",
+      "start_date": "1992-11-02",
+      "end_date": "1992-11-14",
+      "product_categories": [
+        "jewel",
+        "men",
+        "women"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0020",
+      "start_date": "1992-12-07",
+      "end_date": "1992-12-25",
+      "product_categories": [
+        "men",
+        "women"
+      ],
+      "campaign_type": "目录推广",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0021",
+      "start_date": "1993-02-02",
+      "end_date": "1993-02-26",
+      "product_categories": [
+        "men"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0022",
+      "start_date": "1993-05-07",
+      "end_date": "1993-05-31",
+      "product_categories": [
+        "jewel",
+        "women",
+        "men"
+      ],
+      "campaign_type": "会员活动",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0023",
+      "start_date": "1993-08-03",
+      "end_date": "1993-08-10",
+      "product_categories": [
+        "jewel",
+        "women",
+        "men"
+      ],
+      "campaign_type": "会员活动",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0024",
+      "start_date": "1993-11-05",
+      "end_date": "1993-11-17",
+      "product_categories": [
+        "men",
+        "jewel"
+      ],
+      "campaign_type": "换季推广",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0025",
+      "start_date": "1993-12-07",
+      "end_date": "1993-12-19",
+      "product_categories": [
+        "men",
+        "jewel"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0026",
+      "start_date": "1994-02-07",
+      "end_date": "1994-02-14",
+      "product_categories": [
+        "women",
+        "jewel",
+        "men"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0027",
+      "start_date": "1994-05-11",
+      "end_date": "1994-06-04",
+      "product_categories": [
+        "jewel",
+        "men"
+      ],
+      "campaign_type": "目录推广",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0028",
+      "start_date": "1994-08-02",
+      "end_date": "1994-08-20",
+      "product_categories": [
+        "men"
+      ],
+      "campaign_type": "会员活动",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0029",
+      "start_date": "1994-11-10",
+      "end_date": "1994-11-17",
+      "product_categories": [
+        "jewel"
+      ],
+      "campaign_type": "换季推广",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0030",
+      "start_date": "1994-12-03",
+      "end_date": "1994-12-10",
+      "product_categories": [
+        "women",
+        "jewel",
+        "men"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0031",
+      "start_date": "1995-02-02",
+      "end_date": "1995-02-20",
+      "product_categories": [
+        "jewel",
+        "men"
+      ],
+      "campaign_type": "目录推广",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0032",
+      "start_date": "1995-05-05",
+      "end_date": "1995-05-23",
+      "product_categories": [
+        "women",
+        "men"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0033",
+      "start_date": "1995-08-01",
+      "end_date": "1995-08-13",
+      "product_categories": [
+        "jewel",
+        "women"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0034",
+      "start_date": "1995-11-11",
+      "end_date": "1995-11-23",
+      "product_categories": [
+        "women",
+        "men",
+        "jewel"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "重点展示搭配方案，促销力度未记录。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0035",
+      "start_date": "1995-12-02",
+      "end_date": "1995-12-09",
+      "product_categories": [
+        "women",
+        "men"
+      ],
+      "campaign_type": "换季推广",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0036",
+      "start_date": "1996-02-06",
+      "end_date": "1996-02-13",
+      "product_categories": [
+        "men",
+        "women"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0037",
+      "start_date": "1996-05-12",
+      "end_date": "1996-05-30",
+      "product_categories": [
+        "women"
+      ],
+      "campaign_type": "换季推广",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0038",
+      "start_date": "1996-08-05",
+      "end_date": "1996-08-12",
+      "product_categories": [
+        "men"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0039",
+      "start_date": "1996-11-02",
+      "end_date": "1996-11-14",
+      "product_categories": [
+        "women",
+        "jewel"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "重点展示搭配方案，促销力度未记录。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0040",
+      "start_date": "1996-12-06",
+      "end_date": "1996-12-18",
+      "product_categories": [
+        "women",
+        "men",
+        "jewel"
+      ],
+      "campaign_type": "换季推广",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0041",
+      "start_date": "1997-02-08",
+      "end_date": "1997-02-20",
+      "product_categories": [
+        "men",
+        "women",
+        "jewel"
+      ],
+      "campaign_type": "目录推广",
+      "description": "重点展示搭配方案，促销力度未记录。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0042",
+      "start_date": "1997-05-04",
+      "end_date": "1997-05-16",
+      "product_categories": [
+        "women",
+        "men",
+        "jewel"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "重点展示搭配方案，促销力度未记录。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0043",
+      "start_date": "1997-08-02",
+      "end_date": "1997-08-20",
+      "product_categories": [
+        "men"
+      ],
+      "campaign_type": "换季推广",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0044",
+      "start_date": "1997-11-12",
+      "end_date": "1997-12-06",
+      "product_categories": [
+        "jewel"
+      ],
+      "campaign_type": "新品介绍",
+      "description": "重点展示搭配方案，促销力度未记录。",
+      "budget_note": "预算未披露"
+    },
+    {
+      "activity_id": "M0045",
+      "start_date": "1997-12-02",
+      "end_date": "1997-12-14",
+      "product_categories": [
+        "men",
+        "jewel",
+        "women"
+      ],
+      "campaign_type": "会员活动",
+      "description": "扩大目录触达，部分地区投递延迟。",
+      "budget_note": "重点投入"
+    },
+    {
+      "activity_id": "M0046",
+      "start_date": "1998-02-02",
+      "end_date": "1998-02-20",
+      "product_categories": [
+        "men",
+        "women"
+      ],
+      "campaign_type": "目录推广",
+      "description": "通过门店海报与邮购渠道宣传。",
+      "budget_note": "一般投入"
+    },
+    {
+      "activity_id": "M0047",
+      "start_date": "1998-05-03",
+      "end_date": "1998-05-27",
+      "product_categories": [
+        "jewel",
+        "men"
+      ],
+      "campaign_type": "节日礼遇",
+      "description": "针对既有会员进行产品介绍。",
+      "budget_note": "一般投入"
+    }
+  ]
+}
